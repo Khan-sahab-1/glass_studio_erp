@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlassStudio · Architectural Glass Solutions | Company Profile & B2B Credentials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0B7285;
+      --primary-dark: #085361;
+      --primary-light: #E6FAFC;
+      --accent: #0284c7;
+      --ink: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --gold: #d97706;
+      --ok: #059669;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #e2e8f0;
+      color: var(--ink);
+      line-height: 1.5;
+      font-size: 13.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Action Bar (hidden in print) */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .top-bar-title {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+    }
+    .top-bar-desc {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .top-bar-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: #0B7285;
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #085361;
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+    }
+    .btn-outline:hover {
+      background: #1e293b;
+      color: #fff;
+    }
+
+    /* Container & Sheet Structure */
+    .doc-container {
+      max-width: 860px;
+      margin: 28px auto;
+      background: #fff;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      border-radius: 4px;
+    }
+
+    .sheet {
+      padding: 44px 50px;
+      position: relative;
+      background: #fff;
+    }
+    .sheet:not(:last-child) {
+      border-bottom: 2px dashed #cbd5e1;
+    }
+
+    /* Header Section */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 24px;
+      border-bottom: 2px solid #0f172a;
+    }
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, #0B7285 0%, #0284c7 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(11, 114, 133, 0.25);
+    }
+    .brand-text h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      line-height: 1.1;
+    }
+    .brand-text p {
+      font-size: 12.5px;
+      color: #0B7285;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 3px;
+    }
+    .doc-badge {
+      text-align: right;
+    }
+    .badge-pill {
+      display: inline-block;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #334155;
+    }
+    .doc-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Title Hero */
+    .hero-banner {
+      margin: 28px 0;
+      padding: 22px 24px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-radius: 10px;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .hero-content h2 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .hero-content p {
+      font-size: 13px;
+      color: #94a3b8;
+      max-width: 520px;
+      line-height: 1.45;
+    }
+    .hero-tag {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-align: center;
+      min-width: 150px;
+    }
+    .hero-tag-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: #38bdf8;
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .hero-tag-lbl {
+      font-size: 11px;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Section Styling */
+    .sec {
+      margin-bottom: 30px;
+    }
+    .sec-h {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .sec-h svg {
+      color: var(--primary);
+    }
+    .sec-h h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0f172a;
+    }
+
+    /* Validation Cards (Statutory & Company Proof) */
+    .grid2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .grid4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .info-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .info-card-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .info-card-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      word-break: break-word;
+    }
+    .info-card-val.mono {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--primary);
+    }
+
+    /* Certifications Grid */
+    .cert-badge {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .cert-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #16a34a;
+      flex-shrink: 0;
+    }
+    .cert-body h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+    .cert-body p {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Capabilities Table */
+    .table-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    table.data-table th {
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    table.data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #1e293b;
+      vertical-align: top;
+    }
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+    table.data-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .tag-blue {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Partner Perks / Why Choose Us */
+    .perk-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px;
+      background: #fff;
+      position: relative;
+    }
+    .perk-box h4 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .perk-box p {
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.4;
+    }
+
+    /* Verification Stamp Box */
+    .verification-box {
+      margin-top: 32px;
+      border: 2px dashed #0B7285;
+      background: #f0fdfa;
+      border-radius: 10px;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .verif-left {
+      max-width: 480px;
+    }
+    .verif-left h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0B7285;
+      margin-bottom: 4px;
+    }
+    .verif-left p {
+      font-size: 12px;
+      color: #334155;
+    }
+    .stamp-seal {
+      width: 100px;
+      height: 100px;
+      border: 3px double #0B7285;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+      color: #0B7285;
+      font-weight: 800;
+      font-size: 10px;
+      line-height: 1.2;
+      text-transform: uppercase;
+      transform: rotate(-4deg);
+      user-select: none;
+    }
+
+    /* Signature Footer */
+    .sign-row {
+      margin-top: 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-top: 18px;
+      border-top: 1px solid #cbd5e1;
+    }
+    .sign-block {
+      text-align: center;
+      width: 220px;
+    }
+    .sign-line {
+      border-bottom: 1px solid #475569;
+      height: 40px;
+      margin-bottom: 6px;
+    }
+    .sign-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .sign-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Print Specifics */
+    @media print {
+      body { background: #fff; font-size: 12px; }
+      .top-bar { display: none !important; }
+      .doc-container {
+        max-width: 100%;
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .sheet {
+        padding: 24px 28px;
+        page-break-after: always;
+        border-bottom: none !important;
+      }
+      .sheet:last-child {
+        page-break-after: avoid;
+      }
+      .hero-banner {
+        background: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      table.data-table th {
+        background: #0f172a !important;
+        color: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .verification-box {
+        background: #f0fdfa !important;
+        border-color: #0B7285 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 10mm 8mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Action Bar for screen viewing -->
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <div>
+        <div class="top-bar-title" id="barCompanyName">GlassStudio · B2B Corporate Credentials</div>
+        <div class="top-bar-desc">Official Vendor Dossier for Architects, Interior Designers & Builders</div>
+      </div>
+    </div>
+    <div class="top-bar-actions">
+      <a href="/" class="btn btn-outline">← Back to CRM</a>
+      <button class="btn btn-primary" onclick="window.print()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Download / Print PDF
+      </button>
+    </div>
+  </header>
+
+  <main class="doc-container">
+
+    <!-- PAGE 1: Corporate Profile & Technical Credentials -->
+    <article class="sheet">
+      
+      <!-- Header -->
+      <header class="header">
+        <div class="brand-block">
+          <div class="brand-logo">
+            <svg width="32" height="32" viewBox="0 0 30 30" fill="none"><rect x="3" y="7" width="16" height="18" rx="2.5" fill="#ffffff" opacity=".85"/><rect x="11" y="3" width="16" height="18" rx="2.5" fill="#BFE9EF" opacity=".95" stroke="#fff" stroke-width="1.5"/><path d="M14 7 L19 7 L14 13 Z" fill="#0B7285"/></svg>
+          </div>
+          <div class="brand-text">
+            <h1 id="docCompanyName">GlassStudio</h1>
+            <p id="docTagline">Architectural Glass & Interior Systems · Hyderabad</p>
+          </div>
+        </div>
+        <div class="doc-badge">
+          <span class="badge-pill">🌐 glassstudio.in · 2026</span>
+          <div class="doc-meta">DOC ID: GS/HYD/SPEC-2026</div>
+          <div class="doc-meta">LOCATION: HYDERABAD, TELANGANA</div>
+        </div>
+      </header>
+
+      <!-- Hero Pitch -->
+      <div class="hero-banner">
+        <div class="hero-content">
+          <h2>Bespoke Architectural Glazing & Interior Glass Systems</h2>
+          <p>Official vendor credentials for Architecture Studios, Interior Designers, and Real Estate Builders across Hyderabad (Gachibowli, HITEC City, Jubilee Hills, Banjara Hills, Financial District). Delivering custom shower cubicles, acoustic office partitions, telescopic sliding doors, and wind-load tested glass railings.</p>
+        </div>
+        <div class="hero-tag">
+          <span class="hero-tag-num">100%</span>
+          <span class="hero-tag-lbl">Quality Certified</span>
+        </div>
+      </div>
+
+      <!-- Section 1: Official Corporate & Statutory Credentials -->
+      <section class="sec">
+        <div class="sec-h">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <h3>Company Validation & Registration Credentials</h3>
+        </div>
+        <div class="grid4">
+          <div class="info-card">
+            <div class="info-card-label">Entity Classification</div>
+            <div class="info-card-val" id="docEntityStatus">MSME / Micro Enterprise</div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-label">Tax / GST Status</div>
+            <div class="info-card-val mono" id="docGstin" style="font-size:12px">GST-Exempt (Turnover &lt; ₹40L)</div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-label">Direct Phone / WhatsApp</div>
+            <div class="info-card-val mono" id="docPhone">+91 92664 72817</div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-label">Official Website & Email</div>
+            <div class="info-card-val mono" id="docEmail" style="font-size:12px">glassstudio.in</div>
+          </div>
+        </div>
+        <div style="margin-top:10px;padding:8px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;font-size:11.5px;color:#475569;display:flex;align-items:center;gap:8px">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B7285" stroke-width="2" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span><b>Statutory Compliance Note</b>: Operating lawfully under the Indian GST Threshold Exemption (Section 22, CGST Act for Micro Enterprises). Commercial invoices / Bills of Supply issued. For corporate builders requiring GST Input Tax Credit (ITC), billing can be routed through our associate GST trade network on request.</span>
+        </div>
+        <div class="grid2" style="margin-top:10px">
+          <div class="info-card">
+            <div class="info-card-label">Workshop, Studio & Service Base</div>
+            <div class="info-card-val" id="docAddress">Fair Field Colony, near Alkapur Township, Manikonda, Hyderabad, Telangana - 500089</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">Primary Service Areas: Gachibowli, HITEC City, Jubilee Hills, Banjara Hills, Madhapur, Kokapet & Financial District</div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-label">Official Digital Presence & Verification</div>
+            <div class="info-card-val mono" style="color:var(--primary)">https://glassstudio.in/</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">Direct Client Inquiries & Estimations: contact@glassstudio.in</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Quality Standards & Raw Sourcing -->
+      <section class="sec">
+        <div class="sec-h">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+          <h3>Compliance, Safety & Processing Standards</h3>
+        </div>
+        <div class="grid3">
+          <div class="cert-badge">
+            <div class="cert-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="cert-body">
+              <h4>BIS IS 2553 (Part 1)</h4>
+              <p>Certified Toughened Safety Glass. 5x mechanical impact resistance and uniform dice fracture safety.</p>
+            </div>
+          </div>
+          <div class="cert-badge">
+            <div class="cert-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="cert-body">
+              <h4>Saint-Gobain & AIS Glass</h4>
+              <p>Primary Float stock sourced strictly from tier-1 manufacturers. Distortion-free clarity & flatness.</p>
+            </div>
+          </div>
+          <div class="cert-badge">
+            <div class="cert-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="cert-body">
+              <h4>Grade SS 304 / 316 Hardware</h4>
+              <p>High-tensile stainless steel architectural fittings with 500+ hours salt-spray anti-rust guarantee.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Product Portfolio & Architectural Specifications -->
+      <section class="sec">
+        <div class="sec-h">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <h3>Architectural Solutions Matrix</h3>
+        </div>
+        <div class="table-box">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:24%">Solution</th>
+                <th style="width:30%">Recommended Glass Spec</th>
+                <th style="width:26%">Hardware & Fittings</th>
+                <th style="width:20%">Standard Lead Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>Shower Partitions & Cubicles</b><div style="font-size:11px;color:var(--muted)">Frameless, Sliding, Fluted & Walk-in</div></td>
+                <td>10 mm / 12 mm Toughened (Saint-Gobain / AIS) with Anti-scale Nano Coating</td>
+                <td>SS 304 / Solid Brass Fittings, Magnetic Seals (Matte Black, Rose Gold, Brass, Chrome)</td>
+                <td><span class="tag-blue">5–7 Days</span></td>
+              </tr>
+              <tr>
+                <td><b>Structural Glass Railings</b><div style="font-size:11px;color:var(--muted)">High-Rise Balconies, Terraces, Stairs</div></td>
+                <td>12 mm / 15 mm Toughened OR 13.52 / 17.52 mm PVB Laminated (Wind-Load Tested)</td>
+                <td>Heavy-Duty Continuous Aluminium Base Shoe U-Track OR SS 316 Solid Spigots</td>
+                <td><span class="tag-blue">7–10 Days</span></td>
+              </tr>
+              <tr>
+                <td><b>Sliding Glass Systems & Doors</b><div style="font-size:11px;color:var(--muted)">Telescopic, Wardrobe & Kitchen Dividers</div></td>
+                <td>8 mm / 10 mm Toughened or Reeded (Fluted) Glass</td>
+                <td>Minimalist Slim Profile Aluminum Frames, Heavy Top-Hung Soft-Close Rollers</td>
+                <td><span class="tag-blue">5–7 Days</span></td>
+              </tr>
+              <tr>
+                <td><b>Acoustic Office Partitions</b><div style="font-size:11px;color:var(--muted)">Conference rooms & Corporate Cabins</div></td>
+                <td>10 mm / 12 mm Clear / Fluted Soundproof Glazing (up to ~42 dB attenuation)</td>
+                <td>Slim 25mm / 45mm Anodized Black / Bronze Aluminium Grid with Hydraulic Springs</td>
+                <td><span class="tag-blue">5–8 Days</span></td>
+              </tr>
+              <tr>
+                <td><b>Architectural Specialties</b><div style="font-size:11px;color:var(--muted)">Pooja Doors, LED Mirrors, Lacquered</div></td>
+                <td>5 mm Smart Defogger Mirrors, Fluted Pooja Panels, 6mm Back-Painted Glass</td>
+                <td>Dual CCT (3000K–6500K) Touch Dimmer, Structural Neutral Silicone Bonding</td>
+                <td><span class="tag-blue">3–5 Days</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </article>
+
+    <!-- PAGE 2: Architect & Builder Partnership Terms & Verification -->
+    <article class="sheet">
+      
+      <!-- Section 4: Why Architects & Builders Choose Us -->
+      <section class="sec">
+        <div class="sec-h">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <h3>Why Partner with Us? (The Architect & Builder Edge)</h3>
+        </div>
+        <div class="grid3">
+          <div class="perk-box">
+            <h4>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
+              Free Laser Templating
+            </h4>
+            <p>Our site engineers take 3D digital laser measurements, absorbing all dimensional risk so your team never suffers cutting mismatches.</p>
+          </div>
+          <div class="perk-box">
+            <h4>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+              CAD Shop Drawings
+            </h4>
+            <p>Every complex partition or railing is modeled in CAD with elevation & sectional drawings submitted for your review before factory cutting.</p>
+          </div>
+          <div class="perk-box">
+            <h4>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Strict Delivery Penalty
+            </h4>
+            <p>Guaranteed 5 to 7 days delivery. If we delay on confirmed fabrication timelines, we credit 1% per day of project value.</p>
+          </div>
+        </div>
+        <div class="grid3" style="margin-top:12px">
+          <div class="perk-box">
+            <h4>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15h0M2 9.5h20"/></svg>
+              Wholesale B2B Pricing
+            </h4>
+            <p>Direct wholesale price slabs for architects and contractors. Transparent per-sq.ft rate lists with no hidden installation surcharges.</p>
+          </div>
+          <div class="perk-box">
+            <h4>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              5-Year Warranty
+            </h4>
+            <p>Full 5-year replacement guarantee on hinges, channels, and hydraulic floor springs, plus 10-year glass clarity guarantee.</p>
+          </div>
+          <div class="perk-box">
+            <h4>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Dedicated Project Lead
+            </h4>
+            <p>A single dedicated site supervisor oversees template, transport, crane lifting (if required), and final silicone finishing.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Commercial Workflow & Payment Stages -->
+      <section class="sec">
+        <div class="sec-h">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <h3>Standard Commercial Engagement & Payment Terms</h3>
+        </div>
+        <div class="grid4">
+          <div class="info-card">
+            <div class="info-card-label">Stage 1 · Site Survey</div>
+            <div class="info-card-val">Complimentary</div>
+            <p style="font-size:11px;color:var(--muted);margin-top:4px">Laser templating, structural checks & initial quote.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-card-label">Stage 2 · Order Booking</div>
+            <div class="info-card-val">50% Advance</div>
+            <p style="font-size:11px;color:var(--muted);margin-top:4px">Locks raw glass procurement & factory furnace slot.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-card-label">Stage 3 · Dispatch</div>
+            <div class="info-card-val">40% on Delivery</div>
+            <p style="font-size:11px;color:var(--muted);margin-top:4px">Paid when certified glass & hardware reach site.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-card-label">Stage 4 · Handover</div>
+            <div class="info-card-val">10% Final</div>
+            <p style="font-size:11px;color:var(--muted);margin-top:4px">Paid post joint-inspection, cleaning & signoff.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Validation Stamp & Formal Guarantee -->
+      <div class="verification-box">
+        <div class="verif-left">
+          <h4>OFFICIAL VENDOR CREDENTIAL CERTIFICATE</h4>
+          <p>This document certifies that <b>GlassStudio</b> operates with certified plant infrastructure, genuine Saint-Gobain / AIS primary float inventory, and trained in-house glazing technicians. All quotations, commercial estimates, and bills of supply issued comply fully with statutory micro-enterprise and consumer protection regulations.</p>
+          <div style="margin-top:8px;font-size:11.5px;color:var(--primary);font-weight:600">
+            ✓ MSME / Micro-Enterprise Compliant · ✓ BIS IS 2553 Toughened Safety Mark · ✓ Direct Commercial Billing
+          </div>
+        </div>
+        <div class="stamp-seal">
+          <span style="font-size:8.5px">★ CERTIFIED ★</span>
+          <span style="font-size:11px;font-weight:800;letter-spacing:0.04em">VENDOR</span>
+          <span style="font-size:8px">GLASSSTUDIO</span>
+          <span style="font-size:7.5px">ARCH-GRADE</span>
+        </div>
+      </div>
+
+      <!-- Signatures & Authority -->
+      <footer class="sign-row">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:#0f172a">GlassStudio Architectural Glass & Interior Systems</div>
+          <div style="font-size:11px;color:var(--muted)">Empanelled Glass Specialist for Luxury Residences, Villas & Commercial Spaces across Hyderabad</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px" id="docPhone2">Phone / WhatsApp: +91 92664 72817 · Website: https://glassstudio.in/ · contact@glassstudio.in</div>
+        </div>
+        <div class="sign-block">
+          <div class="sign-line"></div>
+          <div class="sign-title">Authorized Signatory</div>
+          <div class="sign-sub">For & on behalf of GlassStudio</div>
+        </div>
+      </footer>
+
+    </article>
+
+  </main>
+
+  <script>
+    // Dynamically populate business details from localStorage (if user configured them in CRM)
+    (function(){
+      try {
+        const raw = localStorage.getItem('glassstudio_settings') || localStorage.getItem('crm_settings');
+        if(raw){
+          const s = JSON.parse(raw);
+          if(s.company) {
+            document.title = s.company + ' · Architectural Glass Solutions | Company Profile';
+            document.getElementById('docCompanyName').textContent = s.company;
+            document.getElementById('barCompanyName').textContent = s.company + ' · B2B Corporate Credentials';
+          }
+          if(s.tagline) document.getElementById('docTagline').textContent = s.tagline;
+          if(s.gstin && s.gstin.trim()) {
+            document.getElementById('docGstin').textContent = s.gstin.trim();
+          } else {
+            document.getElementById('docGstin').textContent = 'GST-Exempt (Turnover < ₹40L)';
+          }
+          if(s.phone) {
+            document.getElementById('docPhone').textContent = s.phone;
+            document.getElementById('docPhone2').textContent = 'Helpline: ' + s.phone + ' · ' + (s.email || 'projects@glassstudio.in');
+          }
+          if(s.email) document.getElementById('docEmail').textContent = s.email;
+          if(s.address) document.getElementById('docAddress').textContent = s.address;
+          if(s.bank && (s.bank.name || s.bank.account)){
+            document.getElementById('docBank').textContent = (s.bank.name||'Bank') + ' · A/c ' + (s.bank.account||'XXXX') + ' · IFSC: ' + (s.bank.ifsc||'');
+          }
+        }
+      } catch(e){}
+    })();
+  </script>
+</body>
+</html>
