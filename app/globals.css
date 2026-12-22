@@ -105,6 +105,7 @@ main{overflow:auto;padding:26px 30px 90px;min-width:0}
 .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--st)}
 .qs-Draft{--st:var(--muted)}.qs-Sent{--st:var(--s0)}.qs-Accepted{--st:var(--ok)}.qs-Rejected{--st:var(--danger)}
 .is-Draft{--st:var(--muted)}.is-Sent{--st:var(--s0)}.is-Unpaid{--st:var(--warn)}.is-Partially-Paid{--st:var(--s1)}.is-Paid{--st:var(--ok)}.is-Cancelled{--st:var(--danger)}
+.ps-Draft{--st:var(--muted)}.ps-Sent{--st:var(--s0)}.ps-Confirmed{--st:var(--s3)}.ps-Advance-Received{--st:var(--s1)}.ps-Converted{--st:var(--ok)}.ps-Cancelled{--st:var(--danger)}
 .chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:1px 8px;border-radius:6px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
 .chip.due{background:var(--warn-soft);color:var(--warn);border-color:transparent}
 .chip.over{background:var(--danger-soft);color:var(--danger);border-color:transparent;font-weight:600}
@@ -264,6 +265,52 @@ table.items .n{color:var(--muted);padding-top:15px;width:24px}
 .qdoc .sign{margin-top:34px;text-align:right;font-size:12px}
 .qdoc .sign .ln{display:inline-block;border-top:1px solid #16222c;padding-top:4px;min-width:190px;text-align:center}
 .qdoc .foot{margin-top:24px;padding-top:10px;border-top:1px solid #e1e7eb;text-align:center;color:#8a98a3;font-size:10.5px}
+.qdoc.pi-doc{padding:22px 24px;border:1.5px solid #111827;font:11.5px/1.38 'IBM Plex Sans',Arial,sans-serif;color:#111827}
+.qdoc.pi-doc .pi-top{display:grid;grid-template-columns:86px 1fr 86px;align-items:center;gap:10px;padding-bottom:6px}
+.qdoc.pi-doc .pi-logo{width:76px;height:auto;display:block;object-fit:contain}
+.qdoc.pi-doc .pi-head-center{text-align:center}
+.qdoc.pi-doc .pi-doc-title{font-family:'Sora',Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;color:#111827;margin-bottom:2px}
+.qdoc.pi-doc .pi-co-name{font-family:'Sora',Arial,sans-serif;font-size:22px;font-weight:800;letter-spacing:.01em;color:#111827;line-height:1.15}
+.qdoc.pi-doc .pi-co-addr{font-size:10px;color:#1f2937;margin-top:2px;font-weight:600}
+.qdoc.pi-doc .pi-co-email{font-size:11px;color:#111827;margin-top:1px;font-weight:500}
+.qdoc.pi-doc .pi-subbar{display:grid;grid-template-columns:1.55fr 1fr;gap:0;border-top:1.5px solid #111827;border-bottom:1.5px solid #111827;margin-top:4px;align-items:stretch}
+.qdoc.pi-doc .pi-dealers{font-size:9.5px;font-weight:700;line-height:1.45;padding:6px 8px 6px 2px;text-transform:uppercase;color:#111827}
+.qdoc.pi-doc .pi-meta-tbl{width:100%;border-collapse:collapse;margin:0}
+.qdoc.pi-doc .pi-meta-tbl th,.qdoc.pi-doc .pi-meta-tbl td{border:1px solid #111827;border-top:0;border-right:0;padding:3px 7px;font-size:11px;background:#fff;color:#111827;text-transform:none;letter-spacing:0}
+.qdoc.pi-doc .pi-meta-tbl th{text-align:right;font-weight:700;width:70px;background:#f8fafc}
+.qdoc.pi-doc .pi-meta-tbl td{text-align:center}
+.qdoc.pi-doc .pi-meta-tbl tr:last-child th,.qdoc.pi-doc .pi-meta-tbl tr:last-child td{border-bottom:0}
+.qdoc.pi-doc .pi-parties{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 6px}
+.qdoc.pi-doc .pi-bar{background:#d9e2f3;color:#111827;font-weight:700;font-size:10.5px;letter-spacing:.04em;padding:3px 6px;border:1px solid #94a3b8}
+.qdoc.pi-doc .pi-ptbl{width:100%;border-collapse:collapse;margin:0}
+.qdoc.pi-doc .pi-ptbl td{border:0;padding:2.5px 4px;font-size:10.5px;vertical-align:top}
+.qdoc.pi-doc .pi-ptbl td:first-child{width:105px;color:#334155}
+.qdoc.pi-doc .pi-tbl{width:100%;border-collapse:collapse;margin-top:6px}
+.qdoc.pi-doc .pi-tbl th{background:#d9e2f3;color:#111827;border:1px solid #111827;font-size:10px;font-weight:700;text-align:center;padding:5px 4px;letter-spacing:.03em;text-transform:uppercase}
+.qdoc.pi-doc .pi-tbl td{border:1px solid #111827;padding:5px 6px;font-size:11px;vertical-align:middle}
+.qdoc.pi-doc .pi-tbl td.c{text-align:center}
+.qdoc.pi-doc .pi-tbl td.r{text-align:right}
+.qdoc.pi-doc .pi-bottom-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:10px;margin-top:0;align-items:start}
+.qdoc.pi-doc .pi-words-box{border:1px solid #111827;border-top:0;padding:5px 7px;min-height:46px}
+.qdoc.pi-doc .pi-words-lbl{font-size:10.5px;font-weight:700;color:#111827;margin-bottom:2px}
+.qdoc.pi-doc .pi-words-val{font-size:11px;font-weight:600;color:#0f172a}
+.qdoc.pi-doc .pi-bank-wrap{margin-top:6px}
+.qdoc.pi-doc .pi-bank-tbl{width:100%;border-collapse:collapse;margin:0}
+.qdoc.pi-doc .pi-bank-tbl td{border:1px solid #111827;padding:3.5px 6px;font-size:10.5px}
+.qdoc.pi-doc .pi-bank-tbl td:first-child{width:128px;color:#334155;font-weight:600}
+.qdoc.pi-doc .pi-sum-tbl{width:100%;border-collapse:collapse;margin:0}
+.qdoc.pi-doc .pi-sum-tbl td{border:1px solid #111827;border-top:0;padding:4px 7px;font-size:11px}
+.qdoc.pi-doc .pi-sum-tbl tr:first-child td{border-top:0}
+.qdoc.pi-doc .pi-sum-tbl td.r{text-align:right;font-variant-numeric:tabular-nums}
+.qdoc.pi-doc .pi-sum-tbl tr.pi-grand td{background:#f1f5f9;font-size:12px;border-top:1.5px solid #111827}
+.qdoc.pi-doc .pi-terms-sign{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin-top:10px;align-items:end;page-break-inside:avoid}
+.qdoc.pi-doc .pi-terms-hdr{border:1px solid #111827;padding:3px 6px;font-size:10.5px;font-weight:700;background:#f8fafc;margin-bottom:5px;display:inline-block;min-width:220px}
+.qdoc.pi-doc .pi-terms-list{margin:0;padding-left:16px;font-size:10px;line-height:1.45;color:#1f2937}
+.qdoc.pi-doc .pi-sign-box{text-align:center;display:flex;flex-direction:column;align-items:center}
+.qdoc.pi-doc .pi-sign-for{font-size:10.5px;font-weight:700;margin-bottom:4px}
+.qdoc.pi-doc .pi-stamp{width:105px;height:auto;object-fit:contain;display:block;margin:2px auto}
+.qdoc.pi-doc .pi-sign-lbl{font-size:10px;font-weight:700;border-top:1px solid #111827;padding-top:3px;min-width:160px;margin-top:4px}
+.qdoc.pi-doc .pi-thanks{margin-top:10px;padding-top:6px;border-top:1.5px dashed #111827;text-align:center;font-size:10.5px;font-weight:700;color:#111827}
 .pdf-holder{position:fixed;left:-12000px;top:0;width:794px;background:#fff}
 .pdf-holder .qdoc{box-shadow:none}
 
