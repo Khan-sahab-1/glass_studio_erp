@@ -96,13 +96,15 @@ create table if not exists public.quotation_items (
   quotation_id uuid not null references public.quotations(id) on delete cascade,
   position     int  not null default 0,
   description  text not null default '',
-  kind         text not null default 'area' check (kind in ('area','rft','nos')),
+  kind         text not null default 'area' check (kind in ('area','rft','running','nos')),
   w            numeric(12,2),
   h            numeric(12,2),
   qty          numeric(12,2) not null default 0,
   rate         numeric(14,2) not null default 0
 );
 create index if not exists quotation_items_q_idx on public.quotation_items (quotation_id, position);
+alter table public.quotation_items drop constraint if exists quotation_items_kind_check;
+alter table public.quotation_items add constraint quotation_items_kind_check check (kind in ('area','rft','running','nos'));
 
 -- ---------- Invoices ----------
 create table if not exists public.invoices (
@@ -143,13 +145,15 @@ create table if not exists public.invoice_items (
   invoice_id   uuid not null references public.invoices(id) on delete cascade,
   position     int  not null default 0,
   description  text not null default '',
-  kind         text not null default 'area' check (kind in ('area','rft','nos')),
+  kind         text not null default 'area' check (kind in ('area','rft','running','nos')),
   w            numeric(12,2),
   h            numeric(12,2),
   qty          numeric(12,2) not null default 0,
   rate         numeric(14,2) not null default 0
 );
 create index if not exists invoice_items_inv_idx on public.invoice_items (invoice_id, position);
+alter table public.invoice_items drop constraint if exists invoice_items_kind_check;
+alter table public.invoice_items add constraint invoice_items_kind_check check (kind in ('area','rft','running','nos'));
 
 -- ---------- Proforma Invoices ----------
 create table if not exists public.proforma_invoices (
@@ -192,7 +196,7 @@ create table if not exists public.proforma_invoice_items (
   proforma_id  uuid not null references public.proforma_invoices(id) on delete cascade,
   position     int  not null default 0,
   description  text not null default '',
-  kind         text not null default 'area' check (kind in ('area','rft','nos')),
+  kind         text not null default 'area' check (kind in ('area','rft','running','nos')),
   actual_w     numeric(12,2),
   actual_h     numeric(12,2),
   w            numeric(12,2),
@@ -201,6 +205,8 @@ create table if not exists public.proforma_invoice_items (
   rate         numeric(14,2) not null default 0
 );
 create index if not exists proforma_invoice_items_pi_idx on public.proforma_invoice_items (proforma_id, position);
+alter table public.proforma_invoice_items drop constraint if exists proforma_invoice_items_kind_check;
+alter table public.proforma_invoice_items add constraint proforma_invoice_items_kind_check check (kind in ('area','rft','running','nos'));
 
 -- ---------- Settings (one row: business profile, bank, rate list) ----------
 create table if not exists public.settings (
